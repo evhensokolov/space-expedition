@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10133b">
+<title>Космічна експедиція — Подорож у Всесвіт</title>
+<style>
+:root{--bg:#090d2a;--panel:#171d49;--panel2:#20285d;--cyan:#62e7ef;--pink:#ff79c6;--gold:#ffd66b;--text:#f5f6ff;--muted:#b9c0e8;--green:#75e6a3;--red:#ff8294}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif;background:radial-gradient(ellipse at 15% 15%,#28205f 0,transparent 35%),radial-gradient(ellipse at 85% 25%,#153d69 0,transparent 30%),linear-gradient(145deg,#080b25,#11143d 55%,#090d2a);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.55;background-image:radial-gradient(2px 2px at 10% 20%,white 99%,transparent),radial-gradient(1px 1px at 30% 70%,white 99%,transparent),radial-gradient(2px 2px at 75% 18%,#9eeaff 99%,transparent),radial-gradient(1px 1px at 88% 78%,white 99%,transparent),radial-gradient(1px 1px at 55% 43%,white 99%,transparent);background-size:270px 230px;animation:twinkle 7s ease-in-out infinite alternate}
+@keyframes twinkle{to{opacity:.9;transform:translateY(-5px)}}
+button,input{font:inherit}
+button{cursor:pointer;border:0}
+.app{width:min(1120px,94vw);margin:auto;padding:24px 0 50px;position:relative}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}
+.brand{font-weight:900;letter-spacing:.08em;font-size:.9rem;color:var(--cyan)}
+.top-actions{display:flex;gap:8px}
+.icon-btn,.secondary{background:#ffffff12;border:1px solid #ffffff25;color:var(--text);border-radius:13px;padding:10px 14px}
+.screen{display:none;animation:appear .35s ease}
+.screen.active{display:block}
+@keyframes appear{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:25px;align-items:center;min-height:550px}
+h1{font-size:clamp(2.1rem,6vw,4.5rem);line-height:1.02;margin:12px 0 16px;letter-spacing:-.04em}
+h1 span{color:var(--cyan);text-shadow:0 0 25px #62e7ef55}
+.lead{color:var(--muted);font-size:1.12rem;line-height:1.65;max-width:570px}
+.eyebrow{color:var(--gold);font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:.76rem}
+.hero-art{min-height:350px;display:grid;place-items:center;position:relative}
+.planet{width:230px;height:230px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#b9ffff,#43a6d9 28%,#4a54b5 62%,#22265e 100%);box-shadow:inset -28px -20px 35px #080c35,0 0 70px #59dff477;position:relative;animation:float 5s ease-in-out infinite}
+.planet:after{content:"";position:absolute;width:310px;height:72px;border:13px solid #f4c878aa;border-left-color:#f4c87833;border-right-color:#f4c878cc;border-radius:50%;transform:rotate(-19deg);left:-40px;top:83px}
+.astronaut{position:absolute;font-size:5rem;right:3%;bottom:7%;filter:drop-shadow(0 10px 14px #0008);animation:float 4s ease-in-out infinite reverse}
+.ship{position:absolute;font-size:4rem;left:4%;top:8%;transform:rotate(-25deg);animation:fly 9s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-15px)}}
+@keyframes fly{50%{transform:translate(24px,-20px) rotate(-18deg)}}
+.card{background:linear-gradient(145deg,#1a2050eF,#11183feF);border:1px solid #ffffff20;border-radius:24px;padding:24px;box-shadow:0 18px 55px #0004}
+.form-grid{display:grid;gap:15px;margin-top:24px;max-width:480px}
+label{font-weight:700;font-size:.92rem}
+input,select{width:100%;margin-top:7px;background:#0b1032;color:white;border:1px solid #ffffff30;border-radius:13px;padding:13px 14px;outline:none}
+input:focus,select:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #62e7ef22}
+.primary{background:linear-gradient(100deg,#53dce8,#7e9cff);color:#10163d;font-weight:900;border-radius:14px;padding:14px 20px;box-shadow:0 8px 24px #53dce833;transition:.2s}
+.primary:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.secondary:hover,.icon-btn:hover{background:#ffffff20}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:12px 0 20px}
+h2{font-size:clamp(1.6rem,4vw,2.4rem);margin:5px 0}
+.muted{color:var(--muted)}
+.progress-wrap{height:10px;background:#ffffff18;border-radius:20px;overflow:hidden;margin:12px 0}
+.progress{height:100%;background:linear-gradient(90deg,var(--cyan),#9e91ff);width:0;transition:width .4s}
+.stats{display:flex;gap:10px;flex-wrap:wrap}
+.stat{background:#ffffff10;border:1px solid #ffffff1b;border-radius:12px;padding:9px 13px;font-weight:800}
+.locations{display:grid;grid-template-columns:repeat(5,1fr);gap:13px}
+.location{min-height:210px;text-align:left;color:var(--text);background:linear-gradient(160deg,#27316d,#171d4b);border:1px solid #ffffff22;border-radius:20px;padding:16px;position:relative;overflow:hidden;transition:.2s}
+.location:hover:not(:disabled){transform:translateY(-5px);border-color:var(--cyan)}
+.location:disabled{opacity:.42;cursor:not-allowed;filter:grayscale(.7)}
+.location .emoji{font-size:2.7rem;display:block;margin-bottom:12px}
+.location strong{display:block;margin-bottom:6px}
+.location small{color:var(--muted);line-height:1.4}
+.location .done{position:absolute;right:12px;top:12px;color:var(--green);font-size:1.2rem}
+.game-layout{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:18px}
+.question-card{min-height:430px}
+.q-meta{display:flex;justify-content:space-between;gap:10px;align-items:center;color:var(--muted);font-size:.9rem}
+.q-title{font-size:clamp(1.3rem,3vw,1.9rem);line-height:1.3;margin:24px 0}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.option{background:#ffffff0d;color:var(--text);border:1px solid #ffffff26;padding:15px;border-radius:14px;text-align:left;min-height:58px;transition:.15s}
+.option:hover:not(:disabled){border-color:var(--cyan);background:#62e7ef16}
+.option.correct{border-color:var(--green);background:#75e6a322}
+.option.wrong{border-color:var(--red);background:#ff829422}
+.feedback{margin-top:18px;padding:14px;border-radius:14px;background:#ffffff10;line-height:1.55}
+.feedback.good{border:1px solid #75e6a366}.feedback.bad{border:1px solid #ff829466}
+.side-card{height:max-content}
+.mascot{font-size:3.4rem;text-align:center}
+.side-card p{color:var(--muted);line-height:1.5}
+.timer{font-size:1.4rem;font-weight:900;color:var(--gold)}
+.hidden{display:none!important}
+.match-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.match-col{display:grid;gap:9px}
+.match-item{background:#ffffff10;border:1px solid #ffffff2a;color:white;border-radius:12px;padding:13px;min-height:55px}
+.match-item.selected{border-color:var(--gold);background:#ffd66b20}
+.match-item.matched{border-color:var(--green);opacity:.65}
+.riddle-hint{background:#ffffff0d;border-radius:12px;padding:12px;margin:9px 0}
+.puzzle-board{display:grid;grid-template-columns:repeat(3,minmax(65px,100px));gap:7px;justify-content:center;margin:20px auto}
+.piece{height:85px;border-radius:12px;background:linear-gradient(135deg,#62e7ef,#7973d9);color:#10163d;font-size:1.5rem;font-weight:900}
+.piece.selected{outline:3px solid var(--gold)}
+.puzzle-target{min-height:60px;border:1px dashed #ffffff55;border-radius:12px;padding:12px;text-align:center;color:var(--muted)}
+.badge-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.badge-card{text-align:center;background:#ffffff0d;border:1px solid #ffffff20;border-radius:16px;padding:18px}
+.badge-card .big{font-size:2.4rem}
+.diploma{background:#fff;color:#1b2452;border:10px double #d2ae55;border-radius:12px;padding:28px;text-align:center;max-width:700px;margin:20px auto}
+.diploma h2{color:#27316d}
+.footer-note{text-align:center;color:#9ca6d8;font-size:.8rem;margin-top:30px}
+@media(max-width:850px){.locations{grid-template-columns:repeat(2,1fr)}.hero{grid-template-columns:1fr}.hero-art{min-height:260px;order:-1}.planet{width:180px;height:180px}.planet:after{width:250px;left:-35px;top:65px}.game-layout{grid-template-columns:1fr}.side-card{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:12px}.side-card .mascot{font-size:2.5rem}}
+@media(max-width:520px){.app{width:92vw;padding-top:14px}.card{padding:18px}.locations{grid-template-columns:1fr 1fr;gap:9px}.location{padding:12px;min-height:185px}.options{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column}.topbar{align-items:flex-start}.brand{font-size:.72rem}.match-grid{gap:7px}.match-item{padding:10px;font-size:.85rem}.hero{min-height:0}.hero-art{min-height:220px}}
+@media print{body{background:white;color:#111}.topbar,.no-print{display:none!important}.diploma{display:block!important;margin:0 auto}.app{width:100%;padding:0}.screen{display:none!important}#finish{display:block!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">✦ КОСМІЧНА ЕКСПЕДИЦІЯ</div>
+    <div class="top-actions">
+      <button class="icon-btn" id="soundBtn" title="Увімкнути або вимкнути звук">🔊 Звук</button>
+      <button class="icon-btn" id="homeBtn" title="Головне меню">⌂ Меню</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="screen active">
+      <div class="hero">
+        <div>
+          <div class="eyebrow">Твоя велика пригода починається</div>
+          <h1>КОСМІЧНА<br><span>ЕКСПЕДИЦІЯ</span></h1>
+          <p class="lead">Вирушай назустріч таємницям Всесвіту! Досліджуй планети, розгадуй зоряні загадки та збирай космічні нагороди.</p>
+          <div class="card form-grid">
+            <label>Як тебе звати?
+              <input id="playerName" maxlength="22" placeholder="Введи своє ім'я" autocomplete="given-name">
+            </label>
+            <label>Обери рівень складності
+              <select id="difficulty">
+                <option value="beginner">Початківець</option>
+                <option value="explorer">Дослідник</option>
+                <option value="expert">Космічний експерт</option>
+              </select>
+            </label>
+            <button class="primary" id="startBtn">🚀 Розпочати подорож</button>
+            <div class="actions">
+              <button class="secondary" id="rulesBtn">📖 Правила гри</button>
+              <button class="secondary" id="learnBtn">🪐 Навчальний режим</button>
+              <button class="secondary" id="recordsBtn">🏆 Мої досягнення</button>
+            </div>
+          </div>
+        </div>
+        <div class="hero-art" aria-label="Космічна ілюстрація">
+          <div class="planet"></div><div class="ship">🚀</div><div class="astronaut">🧑‍🚀</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="rules" class="screen">
+      <div class="section-head"><div><div class="eyebrow">Перед стартом</div><h2>Правила експедиції</h2></div></div>
+      <div class="card">
+        <p>🌠 <b>Твоя мета:</b> пройти п'ять космічних локацій, виконати завдання та зібрати нагороди.</p>
+        <p>⭐ За правильну відповідь нараховується 10 балів, за складне завдання — 20 балів. За три правильні відповіді поспіль — бонус 5 балів.</p>
+        <p>🧩 На тебе чекають вікторини, загадки, завдання «Правда чи неправда?», пошук пар і космічні пазли.</p>
+        <p>💡 Якщо відповідь неправильна, ти побачиш пояснення та зможеш спробувати ще раз. У навчальному режимі немає таймера.</p>
+        <p>🏅 За кожну завершену локацію ти отримаєш значок. Наприкінці експедиції можна буде надрукувати диплом.</p>
+        <button class="primary" onclick="showScreen('home')">Зрозуміло, повернутися</button>
+      </div>
+    </section>
+
+    <section id="map" class="screen">
+      <div class="section-head">
+        <div><div class="eyebrow">Карта маршруту</div><h2>Обери наступну місію</h2><p class="muted" id="welcomeText">Космічна команда готова до старту!</p></div>
+        <div class="stats"><div class="stat">⭐ <span id="mapScore">0</span></div><div class="stat">📍 <span id="mapDone">0/5</span></div></div>
+      </div>
+      <div class="progress-wrap"><div class="progress" id="mapProgress"></div></div>
+      <div class="locations" id="locations"></div>
+      <div class="actions"><button class="secondary" id="mapLearnBtn">Навчальний режим</button><button class="secondary" id="mapResetBtn">Почати спочатку</button></div>
+    </section>
+
+    <section id="game" class="screen">
+      <div class="section-head">
+        <div><div class="eyebrow" id="missionEyebrow">Космічна місія</div><h2 id="missionTitle">Сонячна система</h2></div>
+        <div class="stats"><div class="stat">⭐ <span id="score">0</span></div><div class="stat">🔥 <span id="streak">0</span></div></div>
+      </div>
+      <div class="progress-wrap"><div class="progress" id="questionProgress"></div></div>
+      <div class="game-layout">
+        <div class="card question-card">
+          <div class="q-meta"><span id="questionCount">Завдання 1 з 7</span><span class="timer" id="timer">⏱ 30</span></div>
+          <div id="questionArea"></div>
+          <div id="feedback" class="feedback hidden" aria-live="polite"></div>
+          <div class="actions" id="questionActions"></div>
+        </div>
+        <aside class="card side-card">
+          <div class="mascot">🧑‍🚀</div>
+          <div><b>Капітан Орбіта</b><p id="mascotText">Вітаю на борту! Разом ми відкриємо дивовижні таємниці космосу.</p><button class="secondary" id="hintBtn">💡 Підказка</button></div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="records" class="screen">
+      <div class="section-head"><div><div class="eyebrow">Твої успіхи</div><h2>Досягнення та рекорди</h2></div></div>
+      <div class="card"><div id="recordsContent"></div><button class="primary" onclick="showScreen('home')">На головну</button></div>
+    </section>
+
+    <section id="finish" class="screen">
+      <div class="section-head"><div><div class="eyebrow">Місію виконано</div><h2>Вітаємо, досліднику!</h2></div></div>
+      <div class="diploma" id="diploma">
+        <div style="font-size:3rem">🏅 🚀 🌟</div>
+        <div style="letter-spacing:.2em;color:#a17b27;font-weight:900">КОСМІЧНА АКАДЕМІЯ</div>
+        <h2>ДИПЛОМ ДОСЛІДНИКА ВСЕСВІТУ</h2>
+        <p>Цим дипломом нагороджується</p>
+        <h2 id="diplomaName">Юний дослідник</h2>
+        <p>за успішне проходження космічної експедиції та допитливість у вивченні Всесвіту.</p>
+        <h3 id="diplomaRank">Звання: Зоряний мандрівник</h3>
+        <p id="diplomaScore">Набрано балів: 0</p>
+        <p id="diplomaDate"></p>
+        <div style="font-size:2rem">🌙 🪐 ✨</div>
+      </div>
+      <div class="card">
+        <div class="stats"><div class="stat">⭐ Балів: <span id="finalScore">0</span></div><div class="stat">✅ Правильно: <span id="finalCorrect">0</span></div><div class="stat">📍 Локацій: <span id="finalLocations">0</span>/5</div></div>
+        <div class="actions no-print"><button class="primary" id="printBtn">🖨️ Роздрукувати диплом</button><button class="secondary" id="againBtn">🔄 Пройти ще раз</button><button class="secondary" onclick="showScreen('home')">На головну</button></div>
+      </div>
+    </section>
+  </main>
+  <div class="footer-note">Навчайся, досліджуй, мрій — Всесвіт чекає! ✦</div>
+</div>
+
+<script>
+const locations = [
+ {name:"Сонячна система",emoji:"🪐",desc:"Знайомство з планетами та їхніми дивовижними особливостями.",badge:"Мандрівник планет"},
+ {name:"Світ зір і сузір'їв",emoji:"✨",desc:"Відкрий таємниці зір, сузір'їв і зоряного неба.",badge:"Ловець зірок"},
+ {name:"Місячна станція",emoji:"🌙",desc:"Досліди Місяць, його фази та поверхню.",badge:"Місячний дослідник"},
+ {name:"Галактичний простір",emoji:"🌌",desc:"Зазирни до галактик і познайомся з чорними дірами.",badge:"Майстер галактик"},
+ {name:"Таємниці Всесвіту",emoji:"🚀",desc:"Фінальні загадки про космос і його великі таємниці.",badge:"Почесний дослідник"}
+];
+const quiz = [
+[
+ {type:"quiz",q:"Яка планета Сонячної системи найбільша?",a:["Земля","Юпітер","Марс","Венера"],c:1,e:"Юпітер — найбільша планета Сонячної системи. У ньому помістилося б понад 1 300 Земель за об'ємом."},
+ {type:"planet",q:"Яка планета має найпомітнішу систему кілець?",a:["Сатурн","Меркурій","Марс","Земля"],c:0,e:"Сатурн відомий своєю широкою та яскравою системою кілець, що складаються переважно з частинок водяного льоду."},
+ {type:"true",q:"На Венері один оберт навколо осі триває довше, ніж її рік.",a:["Правда","Неправда"],c:0,e:"Так! Венера обертається навколо осі дуже повільно: її зоряна доба довша за її рік."},
+ {type:"quiz",q:"Яка планета найближча до Сонця?",a:["Марс","Земля","Меркурій","Венера"],c:2,e:"Меркурій — найближча до Сонця планета. Через майже відсутню атмосферу там дуже різкі перепади температур."},
+ {type:"riddle",q:"Я — червона планета. На моїй поверхні є вулкани, долини й полярні шапки. Хто я?",a:["Марс","Нептун","Сатурн","Венера"],c:0,h:["Мене часто називають на честь кольору поверхні.","Мій супутник Фобос поступово наближається до мене."],e:"Це Марс. Червонуватого відтінку йому надають мінерали заліза в ґрунті."},
+ {type:"quiz",q:"Яка планета відома Великою червоною плямою — гігантським атмосферним вихором?",a:["Уран","Юпітер","Земля","Нептун"],c:1,e:"Велика червона пляма — тривалий атмосферний вихор у хмарах Юпітера."},
+ {type:"true",q:"Нептун розташований далі від Сонця, ніж Уран.",a:["Правда","Неправда"],c:0,e:"Так. Нептун — восьма й найвіддаленіша від Сонця планета."}
+],
+[
+ {type:"quiz",q:"Яка зоря є найближчою до Землі?",a:["Сіріус","Полярна зоря","Сонце","Вега"],c:2,e:"Сонце — найближча до Землі зоря. Його світло долітає до нас приблизно за 8 хвилин 20 секунд."},
+ {type:"true",q:"Зорі випромінюють власне світло.",a:["Правда","Неправда"],c:0,e:"Так. Зорі — розпечені кулі газу, які випромінюють енергію, зокрема завдяки термоядерним реакціям."},
+ {type:"quiz",q:"Як називається сузір'я, у якому розташована Полярна зоря?",a:["Оріон","Мала Ведмедиця","Лебідь","Ліра"],c:1,e:"Полярна зоря розташована поблизу північного небесного полюса в сузір'ї Малої Ведмедиці."},
+ {type:"riddle",q:"Я мерехчу на нічному небі, але насправді дуже далеко. Можу бути набагато більшою за Сонце. Хто я?",a:["Зоря","Комета","Місяць","Астероїд"],c:0,h:["Я випромінюю власне світло.","Сонце теж належить до цього типу небесних тіл."],e:"Це зоря. Сонце — звичайна зоря серед мільярдів зір нашої Галактики."},
+ {type:"quiz",q:"Що таке сузір'я?",a:["Група планет","Ділянка неба з умовно об'єднаними зорями","Скупчення астероїдів","Одна дуже яскрава зоря"],c:1,e:"Сузір'я — визначена ділянка небесної сфери. Зорі в його малюнку зазвичай не утворюють фізичної групи."},
+ {type:"true",q:"Полярна зоря завжди точно показує географічну північ у будь-якій точці Землі.",a:["Правда","Неправда"],c:1,e:"Не зовсім. Вона допомагає визначати напрямок на північ у Північній півкулі, але не видима з більшості Південної півкулі."},
+ {type:"quiz",q:"Який колір зазвичай мають найгарячіші зорі?",a:["Червоний","Жовтий","Блакитний","Помаранчевий"],c:2,e:"Найгарячіші зорі часто виглядають блакитними або блакитно-білими, а холодніші — червонуватими."}
+],
+[
+ {type:"quiz",q:"Який природний супутник обертається навколо Землі?",a:["Європа","Титан","Місяць","Фобос"],c:2,e:"Місяць — єдиний природний супутник Землі."},
+ {type:"true",q:"Місяць світиться власним світлом.",a:["Правда","Неправда"],c:1,e:"Місяць відбиває сонячне світло. Сам він не є джерелом видимого світла."},
+ {type:"quiz",q:"Як називається явище, коли Місяць повністю або частково заходить у тінь Землі?",a:["Сонячне затемнення","Місячне затемнення","Приплив","Метеорний дощ"],c:1,e:"Місячне затемнення відбувається, коли Земля опиняється між Сонцем і Місяцем та її тінь падає на Місяць."},
+ {type:"quiz",q:"Що таке кратери на Місяці?",a:["Озера","Заглиблення, часто утворені ударами метеоритів","Вулкани, що діють зараз","Підземні печери"],c:1,e:"Багато місячних кратерів утворилися внаслідок зіткнень із метеороїдами та астероїдами."},
+ {type:"riddle",q:"Я змінюю свій вигляд на небі від тонкого серпика до круглого диска. Що це?",a:["Сонце","Місяць","Марс","Полярна зоря"],c:1,h:["Мої зміни називають фазами.","Я обертаюся навколо Землі."],e:"Це Місяць. Його фази залежать від того, яку частину освітленої Сонцем півкулі ми бачимо із Землі."},
+ {type:"true",q:"На Місяці є вітер і дощ, як на Землі.",a:["Правда","Неправда"],c:1,e:"На Місяці практично немає атмосфери, тому там немає земної погоди з вітром і дощем."},
+ {type:"quiz",q:"Хто першим ступив на поверхню Місяця під час місії Apollo 11?",a:["Юрій Гагарін","Ніл Армстронг","Валентина Терешкова","Базз Олдрін"],c:1,e:"Ніл Армстронг ступив на Місяць 20 липня 1969 року за всесвітнім координованим часом."}
+],
+[
+ {type:"quiz",q:"Як називається галактика, у якій розташована Сонячна система?",a:["Андромеда","Чумацький Шлях","Трикутник","Вир"],c:1,e:"Сонячна система розташована в галактиці Чумацький Шлях, у її диску."},
+ {type:"true",q:"Галактики можуть складатися з мільярдів зір.",a:["Правда","Неправда"],c:0,e:"Так. У великих галактиках можуть бути сотні мільярдів зір, а також газ, пил і темна матерія."},
+ {type:"quiz",q:"Що таке чорна діра?",a:["Порожня ділянка космосу","Об'єкт, з якого не може втекти навіть світло","Темна планета","Холодна зоря"],c:1,e:"Чорна діра — область простору-часу з настільки сильною гравітацією, що за горизонтом подій не може вирватися навіть світло."},
+ {type:"riddle",q:"Я величезна система зір, газу, пилу й темної матерії. Можу мати спіральні рукави. Хто я?",a:["Галактика","Комета","Супутник","Метеор"],c:0,h:["Чумацький Шлях — приклад такого об'єкта.","Я можу бути спіральною, еліптичною або неправильною."],e:"Це галактика — гравітаційно зв'язана система зір та інших компонентів."},
+ {type:"quiz",q:"Яка галактика є великою сусідкою Чумацького Шляху?",a:["Галактика Андромеди","Сомбреро","Вир","Мала Магелланова Хмара"],c:0,e:"Галактика Андромеди — велика спіральна галактика, що є одним із найближчих великих галактичних сусідів Чумацького Шляху."},
+ {type:"true",q:"У центрі Чумацького Шляху є надмасивна чорна діра.",a:["Правда","Неправда"],c:0,e:"Так. У центрі нашої Галактики міститься радіоджерело Стрілець A*, пов'язане з надмасивною чорною дірою."},
+ {type:"quiz",q:"Що таке туманність?",a:["Хмара газу й пилу в космосі","Маленька планета","Скупчення супутників","Кратер на Місяці"],c:0,e:"Туманності — міжзоряні хмари газу та пилу; деякі з них є місцями народження зір."}
+],
+[
+ {type:"quiz",q:"Яка сила утримує планети на орбітах навколо Сонця?",a:["Магнітна сила","Гравітація","Сила тертя","Електрична сила"],c:1,e:"Гравітаційне притягання Сонця утримує планети на орбітах."},
+ {type:"true",q:"Всесвіт розширюється.",a:["Правда","Неправда"],c:0,e:"Так. Спостереження далеких галактик свідчать, що в середньому відстані між ними зростають із часом."},
+ {type:"quiz",q:"Як називається невелике кам'янисте тіло, що обертається навколо Сонця?",a:["Астероїд","Квазар","Пульсар","Галактика"],c:0,e:"Астероїди — малі кам'янисті або металеві тіла, що обертаються навколо Сонця."},
+ {type:"riddle",q:"Я мандрую навколо Сонця, а коли наближаюся до нього, у мене може з'явитися яскравий хвіст. Хто я?",a:["Комета","Планета","Зоря","Чорна діра"],c:0,h:["Мій хвіст утворюється з газу й пилу.","Я складаюся переважно з льоду, пилу та кам'янистої речовини."],e:"Це комета. Її хвіст формується під дією сонячного випромінювання та сонячного вітру."},
+ {type:"quiz",q:"Як називається прилад для спостереження віддалених небесних об'єктів?",a:["Мікроскоп","Телескоп","Барометр","Термометр"],c:1,e:"Телескоп збирає електромагнітне випромінювання від небесних об'єктів і допомагає їх досліджувати."},
+ {type:"true",q:"Світло від далеких галактик може подорожувати до нас мільярди років.",a:["Правда","Неправда"],c:0,e:"Так. Спостерігаючи далекі галактики, астрономи бачать їх такими, якими вони були в минулому."},
+ {type:"quiz",q:"Що називають екзопланетою?",a:["Планету за межами Сонячної системи","Супутник Юпітера","Карликову планету","Штучний супутник Землі"],c:0,e:"Екзопланета — планета, що обертається навколо зорі, відмінної від Сонця, або є вільною планетою поза зоряною системою."}
+]
+];
+const pairs = [
+ [{l:"Марс",r:"Червона планета"},{l:"Сатурн",r:"Відомий системою кілець"},{l:"Юпітер",r:"Найбільша планета"},{l:"Нептун",r:"Найвіддаленіша планета"}],
+ [{l:"Сонце",r:"Найближча до Землі зоря"},{l:"Полярна зоря",r:"Допомагає знайти північ"},{l:"Оріон",r:"Відоме сузір'я"},{l:"Сіріус",r:"Яскрава зоря нічного неба"}],
+ [{l:"Місяць",r:"Природний супутник Землі"},{l:"Кратер",r:"Заглиблення на поверхні"},{l:"Фаза",r:"Видима форма Місяця"},{l:"Затемнення",r:"Потрапляння в тінь"}],
+ [{l:"Галактика",r:"Велика система зір"},{l:"Туманність",r:"Хмара газу й пилу"},{l:"Чорна діра",r:"Надзвичайно сильна гравітація"},{l:"Квазар",r:"Дуже яскраве активне ядро галактики"}],
+ [{l:"Комета",r:"Льодяне тіло з хвостом поблизу Сонця"},{l:"Астероїд",r:"Мале кам'янисте тіло"},{l:"Екзопланета",r:"Планета поза Сонячною системою"},{l:"Телескоп",r:"Прилад для спостереження космосу"}]
+];
+const puzzles = ["🌍","🔴","🪐","☀️","🌙","🌌"];
+let state={name:"Дослідник",difficulty:"beginner",learn:false,score:0,correct:0,streak:0,done:[],loc:0,qi:0,answered:false,hints:0,remaining:0,timer:null,sound:true,session:0,matched:[],selected:null,puzzleOrder:[],puzzleSelected:null};
+let currentQuestions=[];
+const $=id=>document.getElementById(id);
+function showScreen(id){document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));$(id).classList.add("active");window.scrollTo({top:0,behavior:"smooth"});}
+function beep(ok=true){if(!state.sound)return;try{const ctx=new(window.AudioContext||window.webkitAudioContext)();const o=ctx.createOscillator(),g=ctx.createGain();o.connect(g);g.connect(ctx.destination);o.frequency.value=ok?660:190;g.gain.setValueAtTime(.08,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.18);o.start();o.stop(ctx.currentTime+.18);}catch(e){}}
+function shuffled(arr){let a=[...arr];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function startGame(learn=false){state.name=($("playerName").value.trim()||"Дослідник").slice(0,22);state.difficulty=$("difficulty").value;state.learn=learn;state.score=0;state.correct=0;state.streak=0;state.done=[];state.loc=0;state.qi=0;state.session=Date.now();localStorage.setItem("spaceExpeditionCurrent",JSON.stringify({name:state.name,difficulty:state.difficulty,learn,score:0,correct:0,streak:0,done:[],loc:0,qi:0,session:state.session}));renderMap();showScreen("map");}
+function renderMap(){ $("welcomeText").textContent=`Командире ${state.name}, корабель готовий до старту!`; $("mapScore").textContent=state.score;$("mapDone").textContent=`${state.done.length}/5`;$("mapProgress").style.width=(state.done.length/5*100)+"%";$("locations").innerHTML="";locations.forEach((l,i)=>{const b=document.createElement("button");b.className="location";b.disabled=!state.learn&&i>state.done.length;b.innerHTML=`${state.done.includes(i)?'<span class="done">✓</span>':''}<span class="emoji">${l.emoji}</span><strong>${i+1}. ${l.name}</strong><small>${l.desc}</small><br><small>${state.done.includes(i)?"Місію завершено":(i>state.done.length&&!state.learn?"Спочатку відкрий попередню локацію":"7 завдань")}</small>`;b.onclick=()=>startLocation(i);$("locations").appendChild(b);});}
+function startLocation(i){state.loc=i;state.qi=0;state.hints=0;state.matched=[];currentQuestions=shuffled([...quiz[i]]);renderQuestion();showScreen("game");}
+function limitFor(){return state.difficulty==="expert"?20:state.difficulty==="explorer"?25:0;}
+function renderQuestion(){
+ clearInterval(state.timer);state.answered=false;state.selected=null;
+ const q=currentQuestions[state.qi];$("missionEyebrow").textContent=`Локація ${state.loc+1} із 5`; $("missionTitle").textContent=locations[state.loc].name;
+ $("questionCount").textContent=`Завдання ${state.qi+1} з ${currentQuestions.length}`;$("score").textContent=state.score;$("streak").textContent=state.streak;
+ $("questionProgress").style.width=(state.qi/currentQuestions.length*100)+"%";
+ $("feedback").className="feedback hidden";$("feedback").textContent="";$("questionActions").innerHTML="";
+ $("hintBtn").disabled=state.hints>=2||state.learn;
+ $("mascotText").textContent=["Чудовий старт! Уважно прочитай завдання.","Ти добре просуваєшся! Космос приховує багато дивовижного.","Не поспішай — подумай і обери відповідь.","Кожна відповідь відкриває нову частинку Всесвіту!"][Math.floor(Math.random()*4)];
+ let html=`<div class="q-title">${q.q}</div>`;
+ if(q.type==="quiz"||q.type==="planet"||q.type==="riddle"||q.type==="true"){
+   if(q.type==="riddle")html+=`<div class="riddle-hint">🧩 Космічна загадка</div>`;
+   html+=`<div class="options">${q.a.map((a,i)=>`<button class="option" data-answer="${i}">${a}</button>`).join("")}</div>`;
+ } else if(q.type==="match"){
+   html+=renderMatch();
+ } else if(q.type==="puzzle"){
+   html+=renderPuzzle();
+ }
+ $("questionArea").innerHTML=html;
+ $("questionArea").querySelectorAll("[data-answer]").forEach(btn=>btn.addEventListener("click",()=>answer(Number(btn.dataset.answer))));
+ if(q.type==="match")wireMatch();
+ if(q.type==="puzzle")wirePuzzle();
+ const seconds=limitFor();$("timer").textContent=state.learn||!seconds?"⏱ без обмежень":`⏱ ${seconds}`;
+ if(seconds&&!state.learn){state.remaining=seconds;state.timer=setInterval(()=>{state.remaining--;$("timer").textContent=`⏱ ${state.remaining}`;if(state.remaining<=0){clearInterval(state.timer);timeOut();}},1000);}
+}
+function answer(index){
+ if(state.answered)return;const q=currentQuestions[state.qi];const ok=index===q.c;state.answered=true;clearInterval(state.timer);beep(ok);
+ document.querySelectorAll(".option").forEach((b,i)=>{b.disabled=true;if(i===q.c)b.classList.add("correct");if(i===index&&!ok)b.classList.add("wrong");});
+ finishAnswer(ok,q.e,q.type==="quiz"&&state.difficulty==="expert"?20:10);
+}
+function timeOut(){if(state.answered)return;state.answered=true;state.streak=0;beep(false);finishAnswer(false,"Час вичерпано. Правильну відповідь підсвічено зеленим — прочитай пояснення та запам'ятай факт.",0,true);}
+function finishAnswer(ok,explanation,points=10,timeout=false){
+ if(ok){state.score+=points;state.correct++;state.streak++;if(state.streak>0&&state.streak%3===0)state.score+=5;}else state.streak=0;
+ $("score").textContent=state.score;$("streak").textContent=state.streak;
+ const fb=$("feedback");fb.className="feedback "+(ok?"good":"bad");fb.innerHTML=`<b>${ok?"✨ Правильно!":"💫 Спробуй запам'ятати!"}</b><br>${explanation}${ok&&state.streak%3===0?"<br><b>Бонус за серію: +5 балів!</b>":""}`;
+ $("questionActions").innerHTML=`<button class="primary" id="nextBtn">${state.qi===currentQuestions.length-1?"Завершити локацію":"Наступне завдання"} →</button>`;
+ $("nextBtn").onclick=nextQuestion;saveCurrent();
+}
+function nextQuestion(){if(state.qi<currentQuestions.length-1){state.qi++;renderQuestion();}else completeLocation();}
+function completeLocation(){clearInterval(state.timer);if(!state.done.includes(state.loc))state.done.push(state.loc);state.score+=20;saveCurrent();if(state.done.length===5){finishGame();}else{renderMap();showScreen("map");alert(`🎉 Локацію «${locations[state.loc].name}» завершено! Ти отримуєш значок «${locations[state.loc].badge}» та 20 бонусних балів.`);}}
+function saveCurrent(){const data={name:state.name,difficulty:state.difficulty,learn:state.learn,score:state.score,correct:state.correct,streak:state.streak,done:state.done,loc:state.loc,qi:state.qi,session:state.session};localStorage.setItem("spaceExpeditionCurrent",JSON.stringify(data));}
+function hint(){if(state.learn){$("mascotText").textContent="У навчальному режимі підказки та пояснення завжди доступні після відповіді.";return;}if(state.hints>=2){$("mascotText").textContent="На цю локацію підказки вже використано.";return;}state.hints++;const q=currentQuestions[state.qi];let msg=q.h?.[state.hints-1]||"Зверни увагу на ключові слова в запитанні та пригадай відомі факти про космос."; $("mascotText").textContent="Підказка: "+msg;$("hintBtn").disabled=state.hints>=2;}
+function renderMatch(){const p=shuffled(pairs[state.loc]);state.matchPairs=p;state.matchLeft=shuffled(p.map((x,i)=>({text:x.l,id:i})));state.matchRight=shuffled(p.map((x,i)=>({text:x.r,id:i})));state.matchSelected=null;state.matchFound=[];return `<p class="muted">Обери поняття зліва, а потім відповідне пояснення справа.</p><div class="match-grid"><div class="match-col">${state.matchLeft.map(x=>`<button class="match-item" data-side="l" data-id="${x.id}">${x.text}</button>`).join("")}</div><div class="match-col">${state.matchRight.map(x=>`<button class="match-item" data-side="r" data-id="${x.id}">${x.text}</button>`).join("")}</div></div><p class="muted" id="matchStatus">Знайдено пар: 0/4</p>`;}
+function wireMatch(){document.querySelectorAll(".match-item").forEach(btn=>btn.onclick=()=>{if(state.answered||btn.classList.contains("matched"))return;const side=btn.dataset.side,id=Number(btn.dataset.id);if(!state.matchSelected){state.matchSelected={side,id};btn.classList.add("selected");return;}if(state.matchSelected.side===side){document.querySelectorAll(".match-item").forEach(x=>x.classList.remove("selected"));state.matchSelected={side,id};btn.classList.add("selected");return;}const a=state.matchSelected.id,b=id;const left=side==="l"?b:a,right=side==="r"?b:a;document.querySelectorAll(".match-item").forEach(x=>x.classList.remove("selected"));if(left===right){state.matchFound.push(left);document.querySelectorAll(`.match-item[data-id="${left}"]`).forEach(x=>x.classList.add("matched"));$("matchStatus").textContent=`Знайдено пар: ${state.matchFound.length}/4`;if(state.matchFound.length===4){state.answered=true;finishAnswer(true,"Чудово! Ти правильно поєднав усі космічні поняття.",20);}}else{$("matchStatus").textContent="Не зовсім. Спробуй іншу пару.";beep(false);}state.matchSelected=null;});}
+function renderPuzzle(){const order=state.puzzleOrder.length?state.puzzleOrder:shuffled([0,1,2,3,4,5,6,7,8]);state.puzzleOrder=order;return `<p class="muted">Натискай на дві плитки по черзі, щоб міняти їх місцями. Склади правильний малюнок-послідовність!</p><div class="puzzle-target" id="puzzleTarget">Зразок: ${puzzles[state.loc%puzzles.length]} — розташуй частини за порядком 1–9</div><div class="puzzle-board">${order.map((n,i)=>`<button class="piece" data-piece="${i}">${n+1}</button>`).join("")}</div><p class="muted" id="puzzleStatus">Знайди правильний порядок чисел від 1 до 9.</p>`;}
+function wirePuzzle(){state.puzzleSelected=null;document.querySelectorAll(".piece").forEach(btn=>btn.onclick=()=>{const i=Number(btn.dataset.piece);if(state.puzzleSelected===null){state.puzzleSelected=i;btn.classList.add("selected");return;}const j=state.puzzleSelected;[state.puzzleOrder[j],state.puzzleOrder[i]]=[state.puzzleOrder[i],state.puzzleOrder[j]];state.puzzleSelected=null;document.querySelectorAll(".piece").forEach((b,k)=>{b.textContent=state.puzzleOrder[k]+1;b.classList.remove("selected");});if(state.puzzleOrder.every((v,k)=>v===k)){state.answered=true;finishAnswer(true,"Пазл складено! Ти відновив правильну послідовність.",20);}else $("puzzleStatus").textContent="Ще не готово — продовжуй складати!";});}
+function makeBonusQuestions(i){let extra=[];if(i===0)extra=[{type:"match",q:"Знайди пари: планета та її особливість.",e:"Кожна планета має унікальні характеристики."},{type:"puzzle",q:"Космічний пазл: віднови правильну послідовність плиток.",e:"Пазл успішно складено."}];else if(i===1)extra=[{type:"match",q:"З'єднай зоряні об'єкти з описами.",e:"Ти добре орієнтуєшся на зоряному небі."},{type:"puzzle",q:"Космічний пазл: склади зоряну картинку.",e:"Пазл успішно складено."}];else if(i===2)extra=[{type:"match",q:"Поєднай поняття, пов'язані з Місяцем.",e:"Місячні явища більше не таємниця."},{type:"puzzle",q:"Космічний пазл: склади зображення Місяця.",e:"Пазл успішно складено."}];else if(i===3)extra=[{type:"match",q:"Поєднай галактичні об'єкти з визначеннями.",e:"Ти чудово розумієш будову космосу."},{type:"puzzle",q:"Космічний пазл: склади зображення галактики.",e:"Пазл успішно складено."}];else extra=[{type:"match",q:"Поєднай космічні об'єкти з їхніми характеристиками.",e:"Чудова робота!"},{type:"puzzle",q:"Фінальний космічний пазл: віднови правильний порядок.",e:"Фінальне випробування пройдено!"}];return extra;}
+function startLocation(i){state.loc=i;state.qi=0;state.hints=0;state.matchFound=[];state.puzzleOrder=[];currentQuestions=shuffled([...quiz[i],...makeBonusQuestions(i)]);renderQuestion();showScreen("game");}
+function finishGame(){clearInterval(state.timer);const rank=state.score>=300?"Почесний дослідник Всесвіту":state.score>=220?"Майстер галактик":state.score>=140?"Зоряний мандрівник":state.score>=70?"Дослідник планет":"Юний космонавт";$("diplomaName").textContent=state.name;$("diplomaRank").textContent="Звання: "+rank;$("diplomaScore").textContent=`Набрано балів: ${state.score} · Правильних відповідей: ${state.correct}`;$("diplomaDate").textContent=new Date().toLocaleDateString("uk-UA");$("finalScore").textContent=state.score;$("finalCorrect").textContent=state.correct;$("finalLocations").textContent=state.done.length;let records=JSON.parse(localStorage.getItem("spaceExpeditionRecords")||"[]");records.push({name:state.name,score:state.score,date:new Date().toLocaleDateString("uk-UA"),rank});records.sort((a,b)=>b.score-a.score);localStorage.setItem("spaceExpeditionRecords",JSON.stringify(records.slice(0,20)));localStorage.removeItem("spaceExpeditionCurrent");showScreen("finish");}
+function showRecords(){const records=JSON.parse(localStorage.getItem("spaceExpeditionRecords")||"[]");$("recordsContent").innerHTML=records.length?`<h3>🏆 Найкращі результати</h3><ol>${records.map(r=>`<li style="padding:8px 0">${escapeHtml(r.name)} — <b>${r.score} балів</b> <span class="muted">(${r.date})</span><br><small>${r.rank}</small></li>`).join("")}</ol>`:"<p class='muted'>Поки що рекордів немає. Пройди експедицію, щоб з'явитися в таблиці!</p>";showScreen("records");}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function resetGame(){if(!confirm("Почати експедицію спочатку? Поточний прогрес буде скинуто."))return;clearInterval(state.timer);localStorage.removeItem("spaceExpeditionCurrent");state.score=0;state.correct=0;state.streak=0;state.done=[];state.qi=0;renderMap();}
+$("startBtn").onclick=()=>startGame(false);$("learnBtn").onclick=()=>startGame(true);$("mapLearnBtn").onclick=()=>{state.learn=true;renderMap();};$("rulesBtn").onclick=()=>showScreen("rules");$("recordsBtn").onclick=showRecords;$("hintBtn").onclick=hint;$("homeBtn").onclick=()=>{clearInterval(state.timer);showScreen("home");};$("soundBtn").onclick=()=>{state.sound=!state.sound;$("soundBtn").textContent=state.sound?"🔊 Звук":"🔇 Без звуку";};$("mapResetBtn").onclick=resetGame;$("printBtn").onclick=()=>window.print();$("againBtn").onclick=()=>startGame(false);
+window.addEventListener("beforeunload",saveCurrent);
+(function restore(){try{const d=JSON.parse(localStorage.getItem("spaceExpeditionCurrent")||"null");if(d&&d.name){$("playerName").value=d.name;$("difficulty").value=d.difficulty||"beginner";$("mascotText").textContent="Знайшли збережений прогрес. Можеш розпочати нову експедицію з головного меню.";}}catch(e){}})();
+</script>
+</body>
+</html>
